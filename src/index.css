@@ -1,0 +1,165 @@
+:root {
+  --font-sans: "Inter", system-ui, -apple-system, sans-serif;
+  --font-display: "Space Grotesk", "Inter", system-ui, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, monospace;
+
+  --surface-0: #f6f5f2;
+  --surface-1: #eeece6;
+  --surface-2: #ffffff;
+
+  --text-primary: #1c1b19;
+  --text-secondary: #5f5e5a;
+  --text-muted: #8a8880;
+
+  --border: #dedcd4;
+  --border-strong: #c7c4b9;
+
+  --bg-accent: #e6f1fb;
+  --text-accent: #0c447c;
+  --border-accent: #378ade;
+
+  --bg-success: #eaf3de;
+  --text-success: #27500a;
+  --border-success: #97c459;
+
+  --bg-danger: #fcebeb;
+  --text-danger: #a32d2d;
+  --border-danger: #e24b4a;
+
+  --radius: 10px;
+
+  --shadow-sm: 0 1px 2px rgba(20, 18, 14, 0.06), 0 1px 1px rgba(20, 18, 14, 0.04);
+  --shadow-md: 0 8px 24px rgba(20, 18, 14, 0.10), 0 2px 6px rgba(20, 18, 14, 0.06);
+  --shadow-lg: 0 20px 48px rgba(20, 18, 14, 0.16), 0 6px 16px rgba(20, 18, 14, 0.08);
+  --glow-accent: 0 0 0 4px color-mix(in srgb, var(--border-accent) 18%, transparent);
+
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-snap: cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --surface-0: #17161a;
+    --surface-1: #201f24;
+    --surface-2: #26252a;
+
+    --text-primary: #f1efe8;
+    --text-secondary: #b4b2a9;
+    --text-muted: #888780;
+
+    --border: #37363a;
+    --border-strong: #4a4950;
+
+    --bg-accent: #0c447c;
+    --text-accent: #85b7eb;
+    --border-accent: #378ade;
+
+    --bg-success: #27500a;
+    --text-success: #c0dd97;
+    --border-success: #3b6d11;
+
+    --bg-danger: #501313;
+    --text-danger: #f09595;
+    --border-danger: #a32d2d;
+
+    --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.3), 0 1px 1px rgba(0, 0, 0, 0.24);
+    --shadow-md: 0 8px 24px rgba(0, 0, 0, 0.4), 0 2px 6px rgba(0, 0, 0, 0.3);
+    --shadow-lg: 0 20px 48px rgba(0, 0, 0, 0.5), 0 6px 16px rgba(0, 0, 0, 0.35);
+  }
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: var(--surface-0);
+  color: var(--text-primary);
+  -webkit-font-smoothing: antialiased;
+}
+
+h1, h2, h3 {
+  font-family: var(--font-display);
+  letter-spacing: -0.01em;
+}
+
+button {
+  font-family: inherit;
+  transition: transform 120ms var(--ease-out), box-shadow 160ms var(--ease-out),
+    background-color 160ms var(--ease-out), border-color 160ms var(--ease-out),
+    color 160ms var(--ease-out);
+}
+
+button:active {
+  transform: scale(0.97);
+}
+
+a {
+  transition: color 140ms var(--ease-out);
+}
+
+input, select, textarea {
+  transition: box-shadow 140ms var(--ease-out), border-color 140ms var(--ease-out);
+}
+
+input:focus, select:focus, textarea:focus {
+  outline: none;
+  border-color: var(--border-accent) !important;
+  box-shadow: var(--glow-accent);
+}
+
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.page-enter {
+  animation: fadeInUp 360ms var(--ease-out) both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation-duration: 0.001ms !important;
+    transition-duration: 0.001ms !important;
+  }
+}
+
+@media print {
+  body * {
+    visibility: hidden;
+  }
+  #invoice-print,
+  #invoice-print * {
+    visibility: visible;
+  }
+  #invoice-print {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 100%;
+    max-width: 100% !important;
+    border: none !important;
+    box-shadow: none !important;
+    padding: 0 !important;
+  }
+  .no-print {
+    display: none !important;
+  }
+  #invoice-print input,
+  #invoice-print textarea,
+  #invoice-print select {
+    border: none !important;
+    background: transparent !important;
+    padding: 0 !important;
+    resize: none !important;
+    appearance: none !important;
+    -webkit-appearance: none !important;
+  }
+}
