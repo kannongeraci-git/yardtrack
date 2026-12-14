@@ -4,17 +4,35 @@
 
 React 18 · React Router · Vite · plain CSS variables (no UI framework)
 
-<!-- Add a screenshot here: save one as docs/screenshot.png and uncomment the next line -->
-<!-- ![Yardtrack](docs/screenshot.png) -->
+![Home: containers by yard, with in/out counts](docs/home.png)
+
+## Screenshots
+
+**A container's assets with their live timers**
+
+![Container detail](docs/container.png)
+
+**Every asset across all containers**
+
+![Assets](docs/assets.png)
+
+**An invoice generated from a container's time out and rates**
+
+![Invoice](docs/invoice.png)
+
+**The dark "Midnight" theme**
+
+![Midnight theme](docs/home-midnight.png)
 
 ## Features
 
 - **Containers and yards:** each container has a code, a yard location and a colour tag, and lists the assets inside it.
 - **Asset check-in and check-out with live timers:** flip an asset between *in* and *out* and a running timer tracks its time out, which adds up across trips.
 - **Rate-based billing:** each asset has a price per minute, hour or day. The app converts the time out into billable units.
-- **Invoices:** generate an invoice for a container from its assets' time and rates, then edit, number (INV-0001, …) and delete invoices.
+- **Invoices:** generate an invoice for a container from its assets' time and rates, then edit, number (INV-0001, …), save as PDF through the browser's print dialog, and delete them.
 - **Reference lists:** asset types, customers, companies and payment terms, all editable.
-- **Settings:** language, length units (ft/m, in/mm), currency (USD, EUR, GBP, CAD, MXN, JPY) and colour themes, including a dark "Midnight" theme.
+- **Themes:** five colour themes, including a dark "Midnight" theme.
+- **Settings page:** language, length units and currency choices are saved, but the app doesn't apply them yet.
 - **Saves in the browser:** a small `usePersistentState` hook keeps all data in local storage, so nothing is lost on reload. There is no server yet.
 
 The app ships with sample data only.
@@ -45,6 +63,6 @@ src/
 
 - A backend and database (multi-user, data shared across devices)
 - Sign-in and roles
-- PDF export for invoices
+- Apply the language, unit and currency settings across the app
 - Barcode or QR scanning to check assets in and out
 - Tests for the billing calculations
